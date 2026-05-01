@@ -1,20 +1,19 @@
 name: Build and Release
-
 on:
   push:
     tags:
       - 'v*'
 
-permissions: write-all
-
 jobs:
-  build-android:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Checkout Code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 18
@@ -42,12 +41,11 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: passchain-apk
+          name: PassChain-APK
           path: frontend/android/app/build/outputs/apk/debug/*.apk
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
         with:
           files: frontend/android/app/build/outputs/apk/debug/*.apk
         env:

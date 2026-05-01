@@ -1,12 +1,26 @@
 import CryptoJS from 'crypto-js';
 
 /**
- * Maps Bitwarden JSON export to Nexious PassChain Entry format
+ * Extracts a clean domain from a URL for alignment
+ */
+function extractDomain(url) {
+  try {
+    if (!url) return '';
+    const cleanUrl = url.includes('://') ? url : `http://${url}`;
+    const domain = new URL(cleanUrl).hostname;
+    return domain.replace('www.', '');
+  } catch {
+    return url || '';
+  }
+}
+
+/**
+ * Maps Bitwarden JSON export to PassChain Entry format
  */
 export function mapBitwardenToPassChain(bwItem) {
   const now = new Date().toISOString();
   const entry = {
-    id: '', // Will be generated on save
+    id: `bw-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     type: bwItem.type === 1 ? 'login' : 'note',
     serviceName: bwItem.name || 'Imported Service',
     serviceFamilyId: '',
@@ -74,13 +88,45 @@ export function mapBitwardenToPassChain(bwItem) {
   return entry;
 }
 
-function extractDomain(url) {
-  try {
-    if (!url) return '';
-    const cleanUrl = url.includes('://') ? url : `http://${url}`;
-    const domain = new URL(cleanUrl).hostname;
-    return domain.replace('www.', '');
-  } catch {
-    return url || '';
+/**
+ * Parses CSV string and maps it to PassChain entries
+ */
+export function parseCSVToPassChain(csvContent) {
+  const lines = csvContent.split(/\r?\n/);
+  if (lines.length < 2) return [];
+
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, '').toLowerCase());
+  const entries = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    
+    const values = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v => v.trim().replace(/^"|"$/g, ''));
+    const row = {};
+    headers.forEach((header, idx) => {
+      row[header] = values[idx] || '';
+    });
+
+    const now = new Date().toISOString();
+    const entry = {
+      id: `imported-csv-${Date.now()}-${i}`,
+      type: 'login',
+      serviceName: row.name || row.title || row.url || 'Imported Service',
+      credentialIdentities: [row.username || row.login_username || ''],
+      linkedOrigins: row.url ? [{ id: `origin-${Date.now()}`, origin: row.url, domain: extractDomain(row.url), source: 'import' }] : [],
+      status: 'active',
+      secretBlocks: {
+        passwords: row.password ? [{ id: `pw-${Date.now()}`, label: 'Primary Password', value: row.password, createdAt: now }] : [],
+        notes: row.notes || row.note ? [{ id: `note-${Date.now()}`, label: 'Imported Note', content: row.notes || row.note, createdAt: now }] : [],
+        totps: [],
+        passkeys: [],
+        apiSecrets: [],
+        pins: [],
+        membershipIds: [],
+        history: []
+      }
+    };
+    entries.push(entry);
   }
+  return entries;
 }

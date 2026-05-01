@@ -31,13 +31,14 @@ async function githubRequest(path, options = {}) {
     throw new Error('GitHub Token is invalid or expired.');
   }
 
-  if (response.status === 404 && options.method === 'GET') {
-    return null; // File doesn't exist yet
-  }
-
   const data = await response.json().catch(() => ({}));
+  
   if (!response.ok) {
-    // If the repo is empty (no commits yet), GitHub returns 404 or 409 with this message.
+    // If we're looking for a file that doesn't exist yet, return null (not an error)
+    if (response.status === 404 && path.includes('/contents/')) {
+      return null;
+    }
+    // Handle empty repo
     if (data.message === 'This repository is empty.') {
       return null;
     }
@@ -89,6 +90,8 @@ export const githubApi = {
    * Verifies if the token and repo are valid
    */
   async verifySetup() {
-    return await githubRequest(`/repos/${githubConfig.repo}`);
+    const res = await githubRequest(`/repos/${githubConfig.repo}`);
+    if (!res) throw new Error('Repository not found or inaccessible.');
+    return res;
   }
 };

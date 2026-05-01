@@ -14,6 +14,7 @@ import {
 } from './lib/crypto';
 import { clearCache, clearSession, loadCache, loadGitHubConfig, loadSession, saveCache, saveGitHubConfig, saveSession } from './lib/storage';
 import { githubApi, configureGitHub } from './lib/github-api';
+import { parseCSVToPassChain } from './lib/importer';
 import { findExistingEntry, getServiceFamily } from './lib/dedup';
 import { generateTOTP, getTOTPRemainingSeconds } from './lib/totp';
 import EntryEditor from './components/EntryEditor';
@@ -168,6 +169,55 @@ function App() {
     } catch (err) {
       setError('GitHub Save Failed: ' + err.message);
     }
+  }
+
+  async function handleCSVImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      try {
+        const text = e.target.result;
+        const importedEntries = parseCSVToPassChain(text);
+        if (importedEntries.length === 0) {
+          setError('No valid data found in CSV.');
+          return;
+        }
+
+        setMessage(`Processing ${importedEntries.length} entries...`);
+        let newCount = 0;
+        let mergeCount = 0;
+        let currentVault = [...vaultRef.current];
+
+        for (const entry of importedEntries) {
+          const existing = findExistingEntry(currentVault, entry, aliases);
+          if (existing) {
+            // Simple merge: append passwords and notes from CSV to existing entry
+            Object.keys(entry.secretBlocks).forEach(key => {
+              if (Array.isArray(entry.secretBlocks[key])) {
+                existing.secretBlocks[key] = [...existing.secretBlocks[key], ...entry.secretBlocks[key]];
+              }
+            });
+            mergeCount++;
+          } else {
+            currentVault.push(entry);
+            newCount++;
+          }
+        }
+
+        setVault(currentVault);
+        saveCache({ encryptedCache: encryptLocalCache({ entries: currentVault, devices, settings }, vaultKey) });
+        await pushToGitHub(currentVault, vaultKey);
+        
+        setMessage(`Import Complete: ${newCount} new entries added, ${mergeCount} merged.`);
+        window.scrollTo(0, 0);
+      } catch (err) {
+        setError('CSV Import Failed: ' + err.message);
+        window.scrollTo(0, 0);
+      }
+    };
+    reader.readAsText(file);
   }
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState(null);
@@ -1173,6 +1223,28 @@ function App() {
               Verify & Save GitHub Sync
             </button>
             <p className="note">Data is encrypted before being sent to GitHub. Your token is stored only on this device.</p>
+          </div>
+        </div>
+
+        <div className="panel stack">
+          <div className="section-head">
+            <div>
+              <h3>Data Migration</h3>
+              <p>Import your passwords from other managers using a CSV file.</p>
+            </div>
+          </div>
+          <div className="stack">
+            <input 
+              type="file" 
+              accept=".csv" 
+              onChange={handleCSVImport} 
+              id="csv-upload" 
+              style={{ display: 'none' }}
+            />
+            <button className="secondary" onClick={() => document.getElementById('csv-upload').click()}>
+              Upload & Import CSV File
+            </button>
+            <p className="note">Supports Bitwarden, Chrome, and standard password manager formats.</p>
           </div>
         </div>
 

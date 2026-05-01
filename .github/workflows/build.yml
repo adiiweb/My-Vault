@@ -39,11 +39,13 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          echo "Listing APK files:"
+          find app/build/outputs/apk/debug/ -name "*.apk"
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
-          files: |
-            frontend/android/app/build/outputs/apk/debug/*.apk
+          tag_name: ${{ github.ref_name }}
+          files: frontend/android/app/build/outputs/apk/debug/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

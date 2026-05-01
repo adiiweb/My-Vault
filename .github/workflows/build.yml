@@ -6,45 +6,10 @@ on:
       - 'v*'
 
 permissions:
-  contents: write # Important: Gives permission to create releases
+  contents: write
 
 jobs:
-  build-desktop:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
-    
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
-
-      - name: Install Frontend Dependencies
-        run: |
-          cd frontend
-          npm install
-          npm run build
-
-      - name: Build Desktop App
-        run: |
-          cd apps/desktop
-          npm install
-          npm run dist
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload Artifacts
-        uses: actions/upload-artifact@v3
-        with:
-          name: Desktop-${{ matrix.os }}
-          path: apps/desktop/dist/*
-
-  build-android:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -61,40 +26,35 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Install Frontend & Sync Capacitor
+      - name: Build Frontend
         run: |
           cd frontend
           npm install
           npm run build
-          npx cap sync android
 
-      - name: Build Android APK
+      - name: Build Desktop (Linux)
         run: |
-          cd frontend/android
+          cd apps/desktop
+          npm install
+          npm run dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Android
+        run: |
+          cd frontend
+          npx cap sync android
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v3
-        with:
-          name: Android-APK
-          path: frontend/android/app/build/outputs/apk/debug/*.apk
-
-  release:
-    needs: [build-desktop, build-android]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download all artifacts
-        uses: actions/download-artifact@v3
-
-      - name: Create GitHub Release
+      - name: Create Release
         uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
-            **/*.exe
-            **/*.deb
-            **/*.AppImage
-            **/*.dmg
-            **/*.apk
+            apps/desktop/dist/*.AppImage
+            apps/desktop/dist/*.deb
+            frontend/android/app/build/outputs/apk/debug/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

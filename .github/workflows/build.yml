@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  build-android:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -32,14 +32,6 @@ jobs:
           npm install
           npm run build
 
-      - name: Build Desktop (Linux)
-        run: |
-          cd apps/desktop
-          npm install
-          npm run dist
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Build Android
         run: |
           cd frontend
@@ -50,11 +42,8 @@ jobs:
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
-        if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
-            apps/desktop/dist/*.AppImage
-            apps/desktop/dist/*.deb
             frontend/android/app/build/outputs/apk/debug/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

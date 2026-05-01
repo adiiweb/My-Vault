@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- App Icon - Square Version -->
+  <rect width="200" height="200" fill="#1E3A8A" rx="30"/>
+  
+  <!-- Inner Circle Background -->
+  <circle cx="100" cy="100" r="85" fill="#0F172A"/>
+  
+  <!-- Shield with Lock -->
+  <g transform="translate(100, 100) scale(0.8)">
+    <!-- Shield Shape -->
+    <path d="M 0 -60 L 50 -30 L 50 20 C 50 60 0 90 0 90 C 0 90 -50 60 -50 20 L -50 -30 Z" 
+          fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/>
+    
+    <!-- Lock Body -->
+    <rect x="-15" y="-5" width="30" height="25" rx="2" 
+          fill="none" stroke="#F59E0B" stroke-width="2"/>
+    
+    <!-- Lock Shackle -->
+    <path d="M -10 -5 Q -10 -18 0 -18 Q 10 -18 10 -5" 
+          fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Key Hole -->
+    <circle cx="0" cy="5" r="2.5" fill="#F59E0B"/>
+  </g>
+</svg>

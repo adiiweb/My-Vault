@@ -1,0 +1,8 @@
+{
+  "appId": "com.nexious.passchain",
+  "appName": "PassChain",
+  "webDir": "build",
+  "server": {
+    "androidScheme": "http"
+  }
+}

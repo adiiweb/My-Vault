@@ -1,0 +1,40 @@
+{
+  "name": "passchain-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "description": "PassChain Desktop - Secure Personal Password Vault",
+  "author": "Adii",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder build --publish never",
+    "dist": "electron-builder build"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.passchain.desktop",
+    "productName": "PassChain",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "../../frontend/build/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}

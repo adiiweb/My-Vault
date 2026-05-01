@@ -1,0 +1,7 @@
+.env
+.env.*
+backend/data/
+backend/backups/
+frontend/android/local.properties
+frontend/android/app/build/
+*.apk

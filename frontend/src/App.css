@@ -1,0 +1,302 @@
+:root {
+  --bg-app: #080808;
+  --bg-panel: #111111;
+  --bg-hover: #1a1a1a;
+  --primary: #ffffff;
+  --accent: #3b82f6;
+  --text-main: #ededed;
+  --text-muted: #a1a1a1;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --danger: #ef4444;
+  --success: #10b981;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --radius: 8px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.5);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.8);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Style */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+.App {
+  min-height: 100vh;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1280px;
+}
+
+/* Typography Overhaul */
+h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.04em; margin-bottom: 8px; color: #fff; }
+h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #fff; }
+h3 { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 12px; }
+.eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 12px; }
+
+/* Global UI Elements */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease;
+}
+
+.panel:hover {
+  border-color: var(--border-hover);
+}
+
+button {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid var(--border);
+  background: var(--bg-hover);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+button.primary {
+  background: var(--primary);
+  color: #000;
+  border: none;
+}
+
+button.primary:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+button.ghost:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-muted);
+}
+
+button.tiny {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+input, select, textarea {
+  background: #000;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* App Shell Layout */
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 40px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+}
+
+/* Vault Table Styles */
+.vault-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.vault-row {
+  background: var(--bg-panel);
+  padding: 16px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vault-row:last-child { border-bottom: none; }
+
+.vault-row:hover {
+  background: var(--bg-hover);
+}
+
+.vault-row.selected {
+  background: rgba(59, 130, 246, 0.1);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.vault-row strong { font-size: 14px; display: block; }
+.vault-row span { font-size: 12px; color: var(--text-muted); }
+
+/* Detail Grid */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.detail-grid div { display: flex; flex-direction: column; gap: 4px; }
+.detail-grid strong { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+.detail-grid span { font-size: 14px; font-weight: 500; }
+
+/* Secret Preview */
+.secret-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.secret-field {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.secret-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.secret-label strong { font-size: 12px; color: var(--text-muted); }
+
+.code-block {
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  font-size: 13px;
+  color: #fff;
+  background: #000;
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.otp-code {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: monospace;
+  color: var(--accent);
+  text-align: left;
+  margin: 12px 0;
+}
+
+.progress-bar {
+  height: 2px;
+  background: var(--border);
+  margin-top: 8px;
+}
+
+.progress-fill {
+  background: var(--accent);
+}
+
+/* Monitoring Panel */
+.monitoring-panel {
+  background: #000;
+  border: 1px dashed var(--border);
+}
+
+.scan-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.scan-item:last-child { border-bottom: none; }
+
+.badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.badge.success { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+.badge.warning { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+
+/* Status Cards */
+.status-card {
+  text-align: center;
+  border-right: 1px solid var(--border);
+  padding: 0 16px;
+}
+
+.status-card:last-child { border-right: none; }
+
+.topline {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 32px;
+  margin-bottom: 48px;
+}
+
+/* Banners */
+.banner {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+.banner.success { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+.banner.error { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.workspace {
+  animation: fadeIn 0.4s ease-out;
+}

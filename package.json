@@ -1,0 +1,24 @@
+{
+  "name": "passchain",
+  "private": true,
+  "version": "0.2.0",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "start:web": "npm --prefix frontend start",
+    "build:web": "npm --prefix frontend run build",
+    "start:backend": "npm --prefix backend start",
+    "local": "concurrently -n api,web -c cyan,green \"npm run start:backend\" \"npm --prefix frontend start\"",
+    "local:desktop": "concurrently -n api,web,desk -c cyan,green,magenta \"npm run start:backend\" \"npm --prefix frontend start\" \"wait-on http://127.0.0.1:3000 && npm --prefix apps/desktop start\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0"
+  }
+}

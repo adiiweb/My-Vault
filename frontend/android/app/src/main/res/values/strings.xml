@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PassChain</string>
+    <string name="title_activity_main">PassChain</string>
+    <string name="package_name">com.nexious.passchain</string>
+    <string name="custom_url_scheme">com.nexious.passchain</string>
+</resources>

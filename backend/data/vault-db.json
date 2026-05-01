@@ -1,0 +1,125 @@
+{
+  "accounts": [
+    {
+      "id": "acct_79ad88de-b159-467c-9bde-9f1d61b4d322",
+      "email": "adii.web@aol.com",
+      "passwordHash": "$2b$12$U3uWBv1cRo33CSoeCc4OtubEAStBlyWXLlfNh/eyp3TrTuwgYrFBu",
+      "recoveryKeyHash": "$2b$12$WhpY5j294FUKitDrJMgJP.2H3qkX55CmsDpGaNogpRtr7xR5rRz..",
+      "createdAt": "2026-05-01T09:59:10.419Z",
+      "updatedAt": "2026-05-01T09:59:10.419Z",
+      "settings": {
+        "autoLockMinutes": 15,
+        "localSearchEnabled": true,
+        "encryptedExportEnabled": true,
+        "passkeySupportMode": "platform-dependent"
+      },
+      "emailVerification": {
+        "verified": true,
+        "verifiedAt": "2026-05-01T09:59:10.419Z"
+      },
+      "crypto": {
+        "passwordSalt": "fetDm3hizjLmf5LqYOfabw==",
+        "recoverySalt": "+7vKDba9b7pMiT2IelZ+tg==",
+        "wrappedVaultKey": "U2FsdGVkX192c010byVqwQqkznwh85oIAQeI0rXHJq5TmRzuVUEkIfBM0+97mx0xJt8TFktCmSyKlJyA5FNKfg==",
+        "wrappedVaultKeyRecovery": "U2FsdGVkX19tCkkNGgTSPP/+8ulCQunzqXHl9T4rAgWKJWbOqpsDiYLef9JZeSekA46/pxPoe4ln7Q+5/nq9PA==",
+        "kdf": "pbkdf2-sha256",
+        "cipher": "aes"
+      },
+      "devices": [
+        {
+          "id": "device_db99914b-9336-4cd3-9f33-74bf824c2312",
+          "name": "Admin-Ubuntu",
+          "platform": "web",
+          "appKind": "web",
+          "status": "active",
+          "enrolledAt": "2026-05-01T09:59:10.419Z",
+          "approvedAt": "2026-05-01T09:59:10.419Z",
+          "lastSeenAt": "2026-05-01T09:59:10.419Z"
+        }
+      ],
+      "pendingEnrollments": [],
+      "sessions": [
+        {
+          "id": "session_d2cdf247-ed41-4b50-bf39-997038e1d514",
+          "deviceId": "device_db99914b-9336-4cd3-9f33-74bf824c2312",
+          "refreshTokenHash": "95626838b643d916fef671207f6d3a471520ddf384db813a1833b5a3b43b818c",
+          "createdAt": "2026-05-01T09:59:10.419Z",
+          "lastSeenAt": "2026-05-01T09:59:10.419Z",
+          "status": "active"
+        }
+      ],
+      "vault": {
+        "entries": [],
+        "tombstones": [],
+        "history": [],
+        "syncLog": [],
+        "cursor": 0
+      }
+    }
+  ],
+  "aliasVersion": 1,
+  "aliasFamilies": [
+    {
+      "id": "google-family",
+      "label": "Google",
+      "precedence": 100,
+      "domains": [
+        "google.com",
+        "gmail.com",
+        "youtube.com"
+      ],
+      "origins": [
+        "https://accounts.google.com",
+        "https://mail.google.com",
+        "https://gmail.com"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "microsoft-family",
+      "label": "Microsoft",
+      "precedence": 90,
+      "domains": [
+        "microsoft.com",
+        "live.com",
+        "outlook.com",
+        "office.com"
+      ],
+      "origins": [
+        "https://login.live.com",
+        "https://outlook.live.com"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "apple-family",
+      "label": "Apple",
+      "precedence": 90,
+      "domains": [
+        "apple.com",
+        "icloud.com"
+      ],
+      "origins": [
+        "https://appleid.apple.com",
+        "https://www.icloud.com"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "amazon-family",
+      "label": "Amazon",
+      "precedence": 80,
+      "domains": [
+        "amazon.com",
+        "amazon.in",
+        "audible.com"
+      ],
+      "origins": [
+        "https://www.amazon.com",
+        "https://www.amazon.in"
+      ],
+      "source": "curated"
+    }
+  ],
+  "updatedAt": "2026-05-01T09:59:11.500Z"
+}

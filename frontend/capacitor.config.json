@@ -1,5 +1,5 @@
 {
-  "appId": "com.nexious.passchain",
+  "appId": "com.passchain.app",
   "appName": "PassChain",
   "webDir": "build",
   "server": {

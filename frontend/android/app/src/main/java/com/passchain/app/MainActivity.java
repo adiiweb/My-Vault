@@ -1,4 +1,4 @@
-package com.nexious.passchain;
+package com.passchain.app;
 
 import com.getcapacitor.BridgeActivity;
 

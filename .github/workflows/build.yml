@@ -28,12 +28,14 @@ jobs:
 
       - name: Build Frontend
         run: |
+          echo "Current Dir: $(pwd)"
           cd frontend
           npm install
           npm run build
 
       - name: Build Android
         run: |
+          echo "Current Dir: $(pwd)"
           cd frontend
           npx cap sync android
           cd android

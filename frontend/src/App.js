@@ -1,3 +1,4 @@
+// PassChain v1.0.7 - Production Build
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import './App.css';
 import { api, configureApiSession } from './lib/api';
